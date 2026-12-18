@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simple, intuitive RoboWarehouse dashboard for CET211 Project 05 (Team T22)." />
+  <title>RoboWarehouse — Team T22</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+
+    <header class="header">
+      <div>
+        <h1>RoboWarehouse</h1>
+        <p>Robot Task Manager · CET211 Project 05 (Team T22)</p>
+      </div>
+      <div class="actions">
+        <button id="btn-demo" type="button" class="btn">Load Demo Example</button>
+        <button id="btn-reset" type="button" class="btn">Reset All</button>
+        <button id="btn-theme" type="button" class="btn">Dark / Light</button>
+      </div>
+    </header>
+
+    <div id="alert-box" class="alert" role="status">
+      Welcome! Add a task on the left, then click "Run Next Task in Queue" to update the stock.
+    </div>
+
+    <section>
+      <p class="section-label">Current Warehouse Stock</p>
+      <div class="stock-grid">
+        <div class="card stock-card">
+          <div>
+            <div class="sub" style="margin:0">Product A</div>
+            <div id="stock-A" class="stock-num">0</div>
+            <div class="sub" style="margin:0">units in stock</div>
+          </div>
+          <div class="stock-icon">A</div>
+        </div>
+        <div class="card stock-card">
+          <div>
+            <div class="sub" style="margin:0">Product B</div>
+            <div id="stock-B" class="stock-num">0</div>
+            <div class="sub" style="margin:0">units in stock</div>
+          </div>
+          <div class="stock-icon">B</div>
+        </div>
+        <div class="card stock-card">
+          <div>
+            <div class="sub" style="margin:0">Product C</div>
+            <div id="stock-C" class="stock-num">0</div>
+            <div class="sub" style="margin:0">units in stock</div>
+          </div>
+          <div class="stock-icon">C</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>1. New Robot Task</h2>
+        <p class="sub">Choose what the robot should add or pick</p>
+
+        <form id="task-form" novalidate>
+          <div class="field">
+            <label>Action</label>
+            <div class="row-2">
+              <button id="type-restock" type="button" data-type="RESTOCK" class="btn active">+ Restock (Add)</button>
+              <button id="type-pick" type="button" data-type="PICK" class="btn">− Pick (Take)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Product</label>
+            <div class="row-3">
+              <button id="prod-a" type="button" data-prod="A" class="btn active">Product A</button>
+              <button id="prod-b" type="button" data-prod="B" class="btn">Product B</button>
+              <button id="prod-c" type="button" data-prod="C" class="btn">Product C</button>
+            </div>
+          </div>
+
+          <div class="field row-2">
+            <div>
+              <label for="task-id">Task ID</label>
+              <input id="task-id" type="number" min="1" value="101" />
+            </div>
+            <div>
+              <label for="task-qty">Quantity</label>
+              <input id="task-qty" type="number" min="1" value="10" />
+            </div>
+          </div>
+
+          <button id="btn-add" type="submit" class="btn btn-primary btn-full">+ Add Task to Waiting Queue</button>
+        </form>
+      </div>
+
+      <div class="card queue-card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h2>2. Waiting Tasks Queue</h2>
+              <p class="sub">Runs in order from top to bottom (First-In, First-Out)</p>
+            </div>
+            <span id="queue-count" class="pill">0 waiting</span>
+          </div>
+
+          <div class="search-row">
+            <input id="search-id" type="number" min="1" placeholder="Search waiting queue by Task ID..." />
+            <button id="btn-search" type="button" class="btn">Search</button>
+            <button id="btn-clear-search" type="button" class="btn hidden">Clear</button>
+          </div>
+
+          <div id="queue-list" class="list"></div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button id="btn-execute" type="button" class="btn btn-primary btn-full">▶ Run Next Task in Queue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <h2>3. Last 5 Executed Tasks</h2>
+            <p class="sub">Recent results (SUCCESS or FAILED)</p>
+          </div>
+          <span id="results-count" class="pill">0 / 5</span>
+        </div>
+        <div id="results-list" class="list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <h2>4. Successful Task IDs (Bonus Stack)</h2>
+            <p class="sub">Newest successful task sits on top</p>
+          </div>
+          <span id="stack-count" class="pill">0 task(s)</span>
+        </div>
+        <div id="stack-list" class="list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

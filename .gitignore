@@ -1,0 +1,12 @@
+# Compiled binaries and object files
+robowarehouse
+robowarehouse_asan
+tests/test_robowarehouse
+*.o
+*.out
+*.exe
+
+# Editor / OS files
+.DS_Store
+.vscode/
+.idea/
