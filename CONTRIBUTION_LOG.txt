@@ -1,0 +1,73 @@
+===============================================================================
+CET211 - Data Structures and Algorithms (Fall 2026)
+Project 05: RoboWarehouse - Robot Task Manager
+Team Contribution Log - Team T22
+===============================================================================
+
+Team Members & Primary Modules (Aligned with CET211 Guide Section 2.5):
+-------------------------------------------------------------------------------
+
+1. Marwan Mohamed Ibrahim (Student ID: [Enter ID 1])
+   Role: Menu Architecture, Requirements Integration & System Overview
+   Files: main.cpp, Warehouse.h, Warehouse.cpp
+   Contributions:
+     - Designed the repeating numbered console menu loop (commands 0-8).
+     - Integrated addTask, executeNext, findTask, and showDashboard flows.
+     - Verified clean program exit and shutdownWarehouse memory deallocation.
+
+2. [Team Member 2 Full Name] (Student ID: [Enter ID 2])
+   Role: Main Data Structure - Singly Linked FIFO Task Queue
+   Files: DataStructures.h, DataStructures.cpp
+   Contributions:
+     - Implemented Task, TaskNode, and TaskQueue structs without STL containers.
+     - Implemented initQueue, isQueueEmpty, isQueueFull, enqueueTask,
+       dequeueTask (with safe rear=nullptr reset on single-node removal),
+       and clearQueue dynamic memory cleanup.
+
+3. [Team Member 3 Full Name] (Student ID: [Enter ID 3])
+   Role: Inventory Array, Execution Rules & Linear Queue Search
+   Files: Warehouse.h, Warehouse.cpp, DataStructures.cpp
+   Contributions:
+     - Implemented fixed three-element inventory array (int inventory[3])
+       and product-index mapping (A->0, B->1, C->2).
+     - Implemented executeNext FIFO task processing with execution-time stock
+       checking so oversized PICK tasks fail safely without negative stock.
+     - Implemented non-destructive linear search (findTaskNodeInQueue / findTask).
+
+4. [Team Member 4 Full Name] (Student ID: [Enter ID 4])
+   Role: Five-Record Array Result Log & Duplicate ID Enforcement
+   Files: DataStructures.h, DataStructures.cpp, Warehouse.cpp
+   Contributions:
+     - Implemented ResultRecord and fixed 5-slot ResultLog array.
+     - Implemented recordResult left-shift rolling window keeping the last 5
+       task execution outcomes (SUCCESS/FAILED) and showRecent display.
+     - Implemented duplicate Task ID rejection across pending and executed IDs.
+
+5. [Team Member 5 Full Name] (Student ID: [Enter ID 5])
+   Role: Official Bonus Stack, Input Validation & Edge-Case Testing
+   Files: DataStructures.h, DataStructures.cpp, InputUtils.h, InputUtils.cpp
+   Contributions:
+     - Implemented Bonus SuccessStack (initSuccessStack, pushSuccess,
+       popSuccess, peekSuccess, showSuccessStack) in LIFO order.
+     - Implemented safe line-based input parsers (readLineSafe,
+       parsePositiveInt, parseProductChar) with integer-overflow protection.
+     - Executed test cases covering empty structures, invalid inputs,
+       oversized PICK requests, rolling >5 logs, and capacity limits.
+
+
+Weekly Timeline Log (4-Week Project Plan):
+-------------------------------------------------------------------------------
+  Week 1 (Planning & Design):
+    - Reviewed Project 05 specification, agreed on 5-member module split,
+      drafted menu commands, and finalized non-STL struct definitions.
+  Week 2 (Core Implementation):
+    - Implemented Linked FIFO TaskQueue, 3-element inventory array, 5-record
+      ResultLog array, and Bonus LIFO SuccessStack.
+  Week 3 (Integration & Testing):
+    - Connected console menu, added InputUtils validation, implemented linear
+      search by Task ID, and verified all Section 2.4 edge cases.
+  Week 4 (Documentation & Discussion Prep):
+    - Captured normal, edge-case, and final-result screenshots, prepared
+      README.txt and the PDF report, and rehearsed code tracing across all
+      five team members for Academic Week 13 discussion.
+===============================================================================

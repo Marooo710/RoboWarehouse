@@ -1,0 +1,32 @@
+===============================================================================
+CET211 - Data Structures and Algorithms (Fall 2026)
+Project 05: RoboWarehouse - Robot Task Manager (Team T22)
+AI and Outside-Help Statement
+===============================================================================
+
+In accordance with Section 2.5 ("Teamwork and Honesty") and Section 7 ("What
+to Submit") of the CET211 Team Project Guide, Team T22 declares the following
+use of AI and outside assistance during the development of Project 05
+(RoboWarehouse):
+
+1. Scope of AI Assistance Used:
+   - AI coding assistance was consulted to help structure modular C++17 header
+     and source files (.h / .cpp), review defensive line-based console input
+     validation (handling non-numeric inputs, duplicate IDs, and integer
+     overflow), design an optional visual HTML/CSS/JS study dashboard, and
+     format project documentation and verification tests.
+
+2. Manual Data Structure Compliance & Team Ownership:
+   - All required data structures — the Singly Linked FIFO Task Queue
+     (TaskNode / TaskQueue), the Fixed Three-Element Inventory Array
+     (int inventory[3]), the Five-Record Array Result Log (ResultLog), and the
+     Official Bonus LIFO Stack of Successful Task IDs (SuccessStack) — are
+     implemented manually using C++17 structs, arrays, pointers, and functions
+     without any STL containers.
+   - No code from the course's Smart Parking guidance example or other teams
+     was copied or submitted.
+   - Every member of Team T22 has reviewed the complete source code, verified
+     the test cases, and practiced tracing enqueue, dequeue, stock validation,
+     linear search, rolling result logging, and LIFO stack operations in
+     preparation for the individual oral examination.
+===============================================================================
